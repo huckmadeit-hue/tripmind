@@ -9,9 +9,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
-// This must be the raw body — disable Next.js body parsing
-export const config = { api: { bodyParser: false } };
-
+export const dynamic = 'force-dynamic';
 export async function POST(req: NextRequest) {
     const body = await req.text();
     const sig = req.headers.get("stripe-signature")!;
