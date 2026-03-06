@@ -1,0 +1,10 @@
+# TripMind
+.env
+.env.local
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.pdf

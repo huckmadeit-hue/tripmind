@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  antigravity-core:
+    build: .
+    container_name: antigravity_core
+    volumes:
+      - ./antigravity:/app/antigravity
+      - ./system_state.json:/app/system_state.json
+      - ./antigravity.db:/app/antigravity.db
+    environment:
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  antigravity-dashboard:
+    build: .
+    container_name: antigravity_dashboard
+    command: streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./dashboard.py:/app/dashboard.py
+      - ./system_state.json:/app/system_state.json
+    depends_on:
+      - antigravity-core
+    restart: unless-stopped

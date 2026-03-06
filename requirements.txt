@@ -1,0 +1,14 @@
+langgraph
+langchain
+langchain-openai
+pydantic
+numpy
+pandas
+chromadb
+streamlit
+discord.py
+ib_insync
+nest_asyncio
+scikit-learn
+joblib
+textblob

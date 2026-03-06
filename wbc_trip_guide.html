@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your San Juan WBC Weekend — March 7–8, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    height: 100vh;
+    min-height: 750px;
+    background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,200,50,0.08) 0%, transparent 70%);
+  }
+  .cover .flag {
+    font-size: 80px;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 46pt;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .cover h1 span { color: #f5c842; }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .cover .pill {
+    display: inline-block;
+    background: rgba(245,200,66,0.15);
+    border: 1.5px solid rgba(245,200,66,0.5);
+    color: #f5c842;
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-size: 11pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 6px;
+  }
+  .cover .pills { margin-top: 14px; }
+  .cover .from {
+    position: absolute;
+    bottom: 40px;
+    color: rgba(255,255,255,0.4);
+    font-size: 9pt;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    padding: 52px 64px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .page-break { page-break-before: always; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #302b63;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #f5c842;
+    display: inline-block;
+  }
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26pt;
+    font-weight: 700;
+    color: #0f0c29;
+    margin-bottom: 18px;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #302b63;
+    margin: 22px 0 10px;
+  }
+  p { margin-bottom: 12px; color: #333; }
+
+  /* ── INTRO BLOCK ── */
+  .intro-box {
+    background: linear-gradient(135deg, #f8f4ff 0%, #fffbf0 100%);
+    border-left: 5px solid #f5c842;
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+    font-size: 12pt;
+    line-height: 1.7;
+    color: #2a2a2a;
+  }
+
+  /* ── TABLES ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 10pt;
+  }
+  th {
+    background: #0f0c29;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f9f9ff; }
+  tr.highlight td {
+    background: #fffbea;
+    font-weight: 600;
+    color: #0f0c29;
+  }
+  tr.highlight td:first-child::before {
+    content: '🔥 ';
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 10.5pt;
+  }
+  .callout.warning {
+    background: #fff8e6;
+    border: 1.5px solid #f5c842;
+  }
+  .callout.warning::before { content: '⚡ '; font-size: 14pt; }
+  .callout.tip {
+    background: #eef8f0;
+    border: 1.5px solid #52b788;
+  }
+  .callout.tip::before { content: '💡 '; font-size: 14pt; }
+  .callout strong { display: block; margin-bottom: 4px; color: #0f0c29; }
+
+  /* ── STEP BLOCKS ── */
+  .steps { margin: 16px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    background: #302b63;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11pt;
+    margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+  .step-body strong { color: #0f0c29; display: block; margin-bottom: 3px; }
+  .step-body p { margin: 0; font-size: 10.5pt; color: #444; }
+
+  /* ── ITINERARY ── */
+  .day-header {
+    background: linear-gradient(90deg, #302b63 0%, #0f0c29 100%);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12pt;
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .day-item {
+    display: flex;
+    gap: 16px;
+    padding: 10px 14px;
+    border-left: 3px solid #e5e5f5;
+    margin-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+  }
+  .day-item.game {
+    border-left-color: #f5c842;
+    background: #fffbf0;
+  }
+  .day-time {
+    font-weight: 600;
+    color: #302b63;
+    min-width: 80px;
+    font-size: 10pt;
+    padding-top: 1px;
+  }
+  .day-desc { font-size: 10.5pt; color: #333; }
+  .day-desc strong { color: #0f0c29; }
+
+  /* ── BUDGET TABLE ── */
+  .budget-total td {
+    font-weight: 700;
+    font-size: 11pt;
+    border-top: 2px solid #302b63;
+    color: #0f0c29;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 9pt;
+    color: #999;
+    text-align: center;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist li {
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 10.5pt;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f5f5ff;
+    border: 1px solid #e8e8f8;
+  }
+  .checklist li .box {
+    width: 18px; height: 18px;
+    border: 2px solid #302b63;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .checklist li.priority { background: #fffbea; border-color: #f5c842; }
+  .checklist li.priority .box { border-color: #e6a800; }
+
+  /* ── LINKS ── */
+  a { color: #302b63; text-decoration: underline; }
+
+  @media print {
+    .cover { height: 100vh; }
+    .page-break { page-break-before: always; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="flag">🇵🇷⚾</div>
+  <h1>Your <span>San Juan</span><br>WBC Weekend</h1>
+  <p class="subtitle">World Baseball Classic 2026 — Pool A</p>
+  <div class="pills">
+    <span class="pill">March 7–8, 2026</span>
+    <span class="pill">Estadio Hiram Bithorn</span>
+    <span class="pill">San Juan, Puerto Rico</span>
+  </div>
+  <p class="from">Flying from RDU · No Passport Required</p>
+</div>
+
+<!-- PAGE 1: INTRO + WHY SAN JUAN -->
+<div class="page">
+  <div class="section-label">Welcome</div>
+  <h2>You're Going to the World Baseball Classic</h2>
+
+  <div class="intro-box">
+    The 2026 World Baseball Classic is the most electric baseball event on the planet — and <strong>San Juan, Puerto Rico</strong> is the loudest, most passionate venue of the entire tournament. When Puerto Rico takes the field at Estadio Hiram Bithorn, it doesn't feel like a baseball game. It feels like a World Cup match. This guide will walk you through everything you need to plan and enjoy the perfect weekend trip.
+  </div>
+
+  <h3>Why San Juan?</h3>
+  <table>
+    <tr><th>Factor</th><th>San Juan</th></tr>
+    <tr><td>Crowd Intensity</td><td>🔥🔥🔥🔥🔥 — among the loudest in all of pool play</td></tr>
+    <tr><td>Baseball Quality</td><td>Elite — Cuba &amp; Puerto Rico are storied baseball nations</td></tr>
+    <tr><td>Destination Feel</td><td>Tropical island, Old San Juan, beaches, rum culture</td></tr>
+    <tr><td>Travel from RDU</td><td>~3.5 hr flight, no passport (US territory)</td></tr>
+    <tr><td>Weekend-Friendly</td><td>Fly Friday eve, return Sunday night — perfect 2-night trip</td></tr>
+  </table>
+
+  <h3>Your Weekend Games — Estadio Hiram Bithorn</h3>
+  <table>
+    <tr><th>Date</th><th>Time (AST)</th><th>Matchup</th><th>Must-See?</th></tr>
+    <tr class="highlight"><td>Sat, Mar 7</td><td>7:00 PM</td><td>🇵🇦 Panama vs. Puerto Rico 🇵🇷</td><td>PRIORITY ★★★</td></tr>
+    <tr><td>Sat, Mar 7</td><td>12:00 PM</td><td>🇨🇴 Colombia vs. Canada 🇨🇦</td><td>Optional</td></tr>
+    <tr><td>Sun, Mar 8</td><td>12:00 PM</td><td>🇨🇴 Colombia vs. Cuba 🇨🇺</td><td>Yes — strong</td></tr>
+    <tr><td>Sun, Mar 8</td><td>7:00 PM</td><td>🇵🇦 Panama vs. Canada 🇨🇦</td><td>Good game</td></tr>
+  </table>
+
+  <div class="callout warning">
+    <strong>Book Tonight — It's Already Thursday</strong>
+    The Saturday night Puerto Rico game is the hottest pool-play ticket in San Juan. Prices and availability change by the hour. Lock in your tickets and flight before you go to sleep tonight.
+  </div>
+</div>
+
+<!-- PAGE 2: FLIGHTS + HOTELS -->
+<div class="page page-break">
+  <div class="section-label">Step 1</div>
+  <h2>Book Your Flight</h2>
+
+  <p>Flying from <strong>Raleigh-Durham (RDU)</strong> to <strong>San Juan (SJU)</strong>. Flight time is approximately 3.5 hours.</p>
+
+  <h3>Best Flight Options</h3>
+  <table>
+    <tr><th>Airline</th><th>Route</th><th>Est. Price (RT)</th><th>Book At</th></tr>
+    <tr><td><strong>JetBlue</strong></td><td>RDU → SJU (nonstop)</td><td>~$128–$180</td><td>jetblue.com</td></tr>
+    <tr><td>Frontier</td><td>RDU → SJU (1 stop)</td><td>~$74–$130</td><td>flyfrontier.com</td></tr>
+    <tr><td>American</td><td>RDU → SJU via CLT</td><td>~$150–$200</td><td>aa.com</td></tr>
+  </table>
+
+  <p><strong>Search here:</strong> google.com/flights — search RDU → SJU, depart Mar 7, return Mar 8 (or Mar 9 for a red-eye option).</p>
+
+  <h3>Ideal Departure Times</h3>
+  <div class="day-item"><div class="day-time">Friday eve</div><div class="day-desc">Fly out Friday March 6 (6–8 PM) — arrive SJU ~10 PM. Hit the ground running Saturday.</div></div>
+  <div class="day-item"><div class="day-time">Sat morning</div><div class="day-desc">Fly out Saturday March 7 (7–9 AM) — arrive by noon. Can still catch the afternoon game.</div></div>
+  <div class="day-item"><div class="day-time">Return</div><div class="day-desc">Fly home Sunday March 8 evening (8–10 PM SJU) — land RDU around midnight.</div></div>
+
+  <div style="margin-top: 32px;">
+    <div class="section-label">Step 2</div>
+    <h2>Book Your Hotel</h2>
+  </div>
+
+  <p>Stay in <strong>Old San Juan</strong> or <strong>Condado</strong>. Both neighborhoods are walkable, vibrant, and central.</p>
+
+  <table>
+    <tr><th>Hotel</th><th>Neighborhood</th><th>Vibe</th><th>Est. Price/Night</th></tr>
+    <tr><td><strong>Hotel El Convento</strong></td><td>Old San Juan</td><td>Historic boutique luxury</td><td>~$250–$350</td></tr>
+    <tr><td><strong>La Concha Resort</strong></td><td>Condado</td><td>Beach resort, lively</td><td>~$200–$300</td></tr>
+    <tr><td><strong>Condado Vanderbilt</strong></td><td>Condado</td><td>Grand, upscale</td><td>~$300–$500</td></tr>
+    <tr><td>Airbnb</td><td>Old San Juan</td><td>Local feel, budget option</td><td>~$100–$200</td></tr>
+  </table>
+
+  <p>Search: <strong>booking.com</strong> or <strong>airbnb.com</strong> — filter by Old San Juan neighborhood.</p>
+
+  <div class="callout tip">
+    <strong>Pro Tip</strong>
+    Old San Juan is the most walkable, atmospheric area. You can walk to bars, restaurants, and El Morro fort — and Uber to the stadium in about 10 minutes.
+  </div>
+</div>
+
+<!-- PAGE 3: TICKET BUYING -->
+<div class="page page-break">
+  <div class="section-label">Step 3</div>
+  <h2>Buy Your Game Tickets</h2>
+
+  <p>There are two main platforms for WBC San Juan tickets. Start with <strong>PRticket.com</strong> — it's the official local Puerto Rico platform and has the best selection.</p>
+
+  <h3>Platform 1 — PRticket.com (Best Option)</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Go to the event page</strong>
+        <p>Visit: worldbaseballclassic.prticket.com/events/worldbaseballclassic — you'll see all WBC games listed by date.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Find your game</strong>
+        <p>Look for "Saturday, March 7 — 7:00 PM: Panama vs. Puerto Rico." Click it first — this is your priority.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Choose your section</strong>
+        <p>You'll see ticket categories: lower level/field (~$150–$250+), upper level (~$50–$150), and general admission (~$30–$80). Lower bowl is worth it for the Puerto Rico game.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Select quantity &amp; seats</strong>
+        <p>Pick seats on the seat map. Anything in the lower bowl gives you a great view and puts you in the thick of the crowd energy.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <strong>Check out</strong>
+        <p>Create a free PRticket account or check out as a guest. Pay with credit card. Tickets arrive digitally via email — download the QR code to your phone before you travel.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Platform 2 — Ticketmaster (Backup)</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Search Ticketmaster</strong>
+        <p>Go to ticketmaster.com and search "World Baseball Classic Puerto Rico 2026" — you'll see all WBC San Juan events listed individually.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Click the event → accept terms</strong>
+        <p>Click the March 7 Panama vs. Puerto Rico event. You may be prompted to accept the tournament's Terms of Service — just click through.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Use the seating map</strong>
+        <p>Ticketmaster shows an interactive color-coded map of Estadio Hiram Bithorn. Green sections = cheaper; red/gold = premium. Click a section to see available seats and per-ticket prices.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Check out with your account</strong>
+        <p>You need a Ticketmaster account (free, sign in with Google/Apple). Tickets are delivered as mobile tickets — download the Ticketmaster app and make sure tickets are accessible offline before your trip.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong>Also check: Vivid Seats &amp; SeatGeek</strong>
+    For resale tickets at market prices, both vivid seats.com and seatgeek.com list WBC San Juan games with "all-in" pricing. Good option if PRticket and Ticketmaster are sold out in your preferred section.
+  </div>
+
+  <h3>Ticket Priority Order</h3>
+  <ul class="checklist">
+    <li class="priority"><span class="box"></span>Saturday Mar 7, 7 PM — Panama vs. Puerto Rico (buy FIRST)</li>
+    <li><span class="box"></span>Sunday Mar 8, 12 PM — Colombia vs. Cuba (strong add-on)</li>
+    <li><span class="box"></span>Saturday Mar 7, 12 PM — Colombia vs. Canada (optional warm-up)</li>
+  </ul>
+</div>
+
+<!-- PAGE 4: ITINERARY + FOOD + TIPS -->
+<div class="page page-break">
+  <div class="section-label">Your Schedule</div>
+  <h2>Weekend Itinerary</h2>
+
+  <div class="day-header">🌙 Friday, March 6 — Arrival Night</div>
+  <div class="day-item"><div class="day-time">6–8 PM</div><div class="day-desc">Depart RDU</div></div>
+  <div class="day-item"><div class="day-time">~10 PM</div><div class="day-desc">Arrive SJU — check in to hotel</div></div>
+  <div class="day-item"><div class="day-time">Late</div><div class="day-desc">Late drink in Old San Juan — Calle San Sebastián will be lively</div></div>
+
+  <div class="day-header">☀️ Saturday, March 7 — Game Day</div>
+  <div class="day-item"><div class="day-time">Morning</div><div class="day-desc">Walk Old San Juan — colorful streets, El Morro fort views, coffee</div></div>
+  <div class="day-item"><div class="day-time">12 PM</div><div class="day-desc">Optional: Colombia vs. Canada at Hiram Bithorn (~10 min Uber)</div></div>
+  <div class="day-item"><div class="day-time">4–6 PM</div><div class="day-desc">Lunch, rest, get ready — grab food before the evening game</div></div>
+  <div class="day-item game"><div class="day-time">7:00 PM</div><div class="day-desc"><strong>🔥 Panama vs. Puerto Rico — arrive 45 min early for the pregame atmosphere</strong></div></div>
+  <div class="day-item"><div class="day-time">~10 PM</div><div class="day-desc">Post-game bar crawl — Old San Juan / Calle Fortaleza</div></div>
+
+  <div class="day-header">🌊 Sunday, March 8 — Beach + Baseball</div>
+  <div class="day-item"><div class="day-time">Morning</div><div class="day-desc">Condado Beach or Isla Verde — 20 min from Old San Juan</div></div>
+  <div class="day-item game"><div class="day-time">12:00 PM</div><div class="day-desc"><strong>Colombia vs. Cuba — elite baseball, incredible Cuban squad</strong></div></div>
+  <div class="day-item"><div class="day-time">Afternoon</div><div class="day-desc">Explore Santurce art district or final Old San Juan walk</div></div>
+  <div class="day-item"><div class="day-time">8–10 PM</div><div class="day-desc">Depart SJU → land RDU ~midnight</div></div>
+
+  <div style="margin-top: 32px;">
+    <div class="section-label">Where to Eat</div>
+    <h2>Food &amp; Drinks</h2>
+  </div>
+
+  <table>
+    <tr><th>Spot</th><th>Must Try</th><th>Area</th></tr>
+    <tr><td><strong>El Jibarito</strong></td><td>Mofongo con pollo — classic PR comfort food</td><td>Old San Juan</td></tr>
+    <tr><td><strong>La Factoria</strong></td><td>Craft cocktails, small plates — iconic bar</td><td>Old San Juan</td></tr>
+    <tr><td><strong>La Barrachina</strong></td><td>Birthplace of the piña colada. Go for the story.</td><td>Old San Juan</td></tr>
+    <tr><td><strong>Lote 23</strong></td><td>Food truck park — great variety, local scene</td><td>Santurce</td></tr>
+    <tr><td><strong>Raíces</strong></td><td>Traditional Puerto Rican cuisine, full menu</td><td>Old San Juan</td></tr>
+  </table>
+</div>
+
+<!-- PAGE 5: TIPS + BUDGET + CHECKLIST -->
+<div class="page page-break">
+  <div class="section-label">Need to Know</div>
+  <h2>Tips &amp; Logistics</h2>
+
+  <table>
+    <tr><th>Topic</th><th>What to Know</th></tr>
+    <tr><td>📱 Cell service</td><td>Puerto Rico is a US territory — your phone works normally, no international plan needed</td></tr>
+    <tr><td>🚖 Getting around</td><td>Uber works well in San Juan. No need to rent a car.</td></tr>
+    <tr><td>🎟️ Stadium gates</td><td>Hiram Bithorn gates open 90 minutes before first pitch. Go early for the Puerto Rico game.</td></tr>
+    <tr><td>📲 Mobile tickets</td><td>Download your tickets before arriving — stadium WiFi can be spotty when packed</td></tr>
+    <tr><td>💵 Cash</td><td>Helpful for street food, small vendors, and tips</td></tr>
+    <tr><td>🌧️ Weather</td><td>~82°F in March, possible brief showers — pack light, bring a small umbrella</td></tr>
+    <tr><td>🏧 ATMs</td><td>Widely available in Old San Juan and Condado</td></tr>
+    <tr><td>🗓️ Passport</td><td>Not required — Puerto Rico is a US territory</td></tr>
+  </table>
+
+  <div style="margin-top: 32px;">
+    <div class="section-label">Budget</div>
+    <h2>Estimated Costs</h2>
+  </div>
+
+  <table>
+    <tr><th>Item</th><th>Budget</th><th>Mid-Range</th><th>Splurge</th></tr>
+    <tr><td>Flights (round-trip)</td><td>$130</td><td>$200</td><td>$350</td></tr>
+    <tr><td>Hotel (2 nights)</td><td>$200</td><td>$500</td><td>$800</td></tr>
+    <tr><td>Game tickets (2–4 games)</td><td>$150</td><td>$350</td><td>$600</td></tr>
+    <tr><td>Food &amp; drinks</td><td>$100</td><td>$200</td><td>$350</td></tr>
+    <tr><td>Transport (Uber)</td><td>$30</td><td>$50</td><td>$80</td></tr>
+    <tr class="budget-total"><td><strong>Total</strong></td><td><strong>~$610</strong></td><td><strong>~$1,300</strong></td><td><strong>~$2,180</strong></td></tr>
+  </table>
+
+  <div style="margin-top: 32px;">
+    <div class="section-label">Final Checklist</div>
+    <h2>Before You Book — Do This Now</h2>
+  </div>
+
+  <ul class="checklist">
+    <li class="priority"><span class="box"></span><strong>Buy Sat Mar 7 ticket</strong> — Panama vs. Puerto Rico at 7 PM (PRticket.com or Ticketmaster)</li>
+    <li class="priority"><span class="box"></span><strong>Book your flight</strong> — google.com/flights, RDU → SJU, Mar 7 out / Mar 8 return</li>
+    <li class="priority"><span class="box"></span><strong>Book your hotel</strong> — Old San Juan or Condado (booking.com / airbnb.com)</li>
+    <li><span class="box"></span>Buy Sun Mar 8 ticket — Colombia vs. Cuba at 12 PM</li>
+    <li><span class="box"></span>Download Uber app</li>
+    <li><span class="box"></span>Save tickets to phone offline before trip</li>
+    <li><span class="box"></span>Grab some cash at RDU before departure</li>
+    <li><span class="box"></span>Pack light — 1 carry-on is plenty for 2 nights</li>
+    <li><span class="box"></span>Wear comfortable shoes — lots of walking in Old San Juan</li>
+  </ul>
+
+  <div class="footer">
+    2026 World Baseball Classic · Pool A · Estadio Hiram Bithorn, San Juan, Puerto Rico · March 6–11, 2026<br>
+    Broadcast on FOX, FS1, and the FOX Sports app in the United States
+  </div>
+</div>
+
+</body>
+</html>
