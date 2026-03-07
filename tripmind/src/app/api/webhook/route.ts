@@ -43,12 +43,12 @@ export async function POST(req: NextRequest) {
 
             // Send email with PDF attachment via Resend
             const { error } = await resend.emails.send({
-                from: "TripMind <onboarding@resend.dev>",  // TODO: Switch to guides@tripmind.ai after domain verification at resend.com/domains
+                from: "WBC Planner <onboarding@resend.dev>",  // TODO: Switch to guides@tripmind.ai after domain verification at resend.com/domains
                 to: process.env.NODE_ENV === "production" ? email : (process.env.RESEND_TEST_EMAIL || "huckmadeit@gmail.com"),
                 subject: `Your ${city} WBC Trip Guide is Ready! ✈️`,
                 html: `
           <div style="font-family: sans-serif; background: #0f0f23; color: white; padding: 40px; border-radius: 12px; max-width: 600px; margin: 0 auto;">
-            <div style="color: #D4AF37; font-size: 20px; font-weight: bold; margin-bottom: 8px;">✈️ TripMind</div>
+            <div style="color: #D4AF37; font-size: 20px; font-weight: bold; margin-bottom: 8px;">⚾ WBC Agent Planner</div>
             <h1 style="font-size: 28px; margin-bottom: 8px;">Your <span style="color: #D4AF37">${city}</span> guide is ready!</h1>
             <p style="color: #a0a0c0; margin-bottom: 24px;">Your AI-powered trip guide is attached to this email as a PDF. Open it on your phone or print it before you fly.</p>
             <div style="background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
@@ -61,12 +61,12 @@ export async function POST(req: NextRequest) {
                 <li>Can't-miss local experiences</li>
               </ul>
             </div>
-            <p style="color: #707090; font-size: 13px;">Have a great trip! — The TripMind Team</p>
+            <p style="color: #707090; font-size: 13px;">Have a great trip! — The WBC Agent Planner Team</p>
           </div>
         `,
                 attachments: [
                     {
-                        filename: `TripMind-${city.replace(/\s+/g, "-")}-Guide.pdf`,
+                        filename: `WBC-Planner-${city.replace(/\s+/g, "-")}-Guide.pdf`,
                         content: pdfBase64,
                     },
                 ],

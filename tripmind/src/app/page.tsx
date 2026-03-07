@@ -25,8 +25,8 @@ export default function Home() {
             {/* NAV */}
             <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 glass border-b border-white/5">
                 <div className="flex items-center gap-2">
-                    <span className="text-2xl">✈️</span>
-                    <span className="font-display font-bold text-xl text-gold">TripMind</span>
+                    <span className="text-2xl">⚾</span>
+                    <span className="font-display font-bold text-xl text-gold">WBC Agent Planner</span>
                 </div>
                 <div className="hidden md:flex items-center gap-8 text-sm text-text-muted">
                     <a href="#how-it-works" className="hover:text-white transition-colors">How it works</a>
@@ -139,7 +139,7 @@ export default function Home() {
             <section id="features" className="py-24 px-6">
                 <div className="max-w-5xl mx-auto">
                     <div className="text-center mb-16">
-                        <span className="text-gold text-sm font-bold uppercase tracking-widest">Why TripMind</span>
+                        <span className="text-gold text-sm font-bold uppercase tracking-widest">Why Use Us</span>
                         <h2 className="font-display text-4xl font-bold mt-3">Everything you need, nothing you don&apos;t</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -199,10 +199,10 @@ export default function Home() {
             {/* FOOTER */}
             <footer className="border-t border-white/5 py-8 px-6 text-center text-text-muted text-sm">
                 <div className="flex items-center justify-center gap-2 mb-3">
-                    <span className="text-xl">✈️</span>
-                    <span className="font-display font-bold text-gold">TripMind</span>
+                    <span className="text-xl">⚾</span>
+                    <span className="font-display font-bold text-gold">WBC Agent Planner</span>
                 </div>
-                <p className="opacity-50">© 2026 TripMind. AI-powered travel planning.</p>
+                <p className="opacity-50">© 2026 WBC Agent Planner. AI-powered travel planning.</p>
             </footer>
         </div>
     );

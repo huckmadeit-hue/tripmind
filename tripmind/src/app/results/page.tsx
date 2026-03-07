@@ -66,8 +66,8 @@ export default function ResultsPage() {
             {/* NAV */}
             <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 glass border-b border-white/5">
                 <a href="/" className="flex items-center gap-2">
-                    <span className="text-xl">✈️</span>
-                    <span className="font-display font-bold text-gold">TripMind</span>
+                    <span className="text-xl">⚾</span>
+                    <span className="font-display font-bold text-gold">WBC Agent Planner</span>
                 </a>
                 <button onClick={() => router.push("/plan")} className="btn-secondary px-4 py-2 rounded-full text-sm">
                     ↺ Start Over

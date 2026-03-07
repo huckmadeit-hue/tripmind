@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
                     price_data: {
                         currency: "usd",
                         product_data: {
-                            name: `TripMind Trip Guide — ${city}`,
+                            name: `WBC Agent Planner Guide — ${city}`,
                             description: "Day-by-day itinerary, restaurant picks, hotel tips, packing list, and game-day guide.",
                             images: ["https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/TripAdvisor_Logo.svg/1024px-TripAdvisor_Logo.svg.png"],
                         },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "TripMind — AI Travel Planner",
+    title: "World Baseball Classic Agent Planner",
     description: "Let AI plan your perfect trip. Personalized itineraries, live pricing, and one-click PDF exports.",
 };
 

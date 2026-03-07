@@ -160,7 +160,7 @@ export default function PlanPage() {
         <div className="min-h-screen flex flex-col items-center justify-center px-6 py-16 relative z-10">
             {/* BACK TO HOME */}
             <a href="/" className="absolute top-6 left-6 text-text-muted hover:text-white text-sm transition-colors flex items-center gap-1">
-                ← TripMind
+                ← WBC Agent Planner
             </a>
 
             {/* PROGRESS */}
@@ -227,8 +227,8 @@ export default function PlanPage() {
                     onClick={handleNext}
                     disabled={!canProceed}
                     className={`w-full py-4 rounded-2xl font-bold text-lg transition-all ${canProceed
-                            ? "btn-primary"
-                            : "glass opacity-40 cursor-not-allowed text-text-muted"
+                        ? "btn-primary"
+                        : "glass opacity-40 cursor-not-allowed text-text-muted"
                         }`}
                 >
                     {current === QUESTIONS.length - 1 ? "Plan My Trip →" : "Next →"}
